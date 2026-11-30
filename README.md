@@ -19,25 +19,29 @@ Given the ordered sequence of books a user has interacted with, predict which bo
 
 ## Notebook sections
 
-| Section | Owner |
+| Section | What it covers |
 |---|---|
-| 0. Shared data pipeline and evaluation helpers | Woosik |
-| 1. Predictive task, evaluation plan, baselines | Shriya |
-| 2. Exploratory analysis and preprocessing | Chase |
-| 3. Modeling | Woosik |
-| 4. Evaluation | Aung |
-| 5. Related work | Shriya |
+| 0. Setup | Data loading, leave-last-out split, shared evaluation functions |
+| 1. Predictive task | Task definition, metrics, baselines, validity checks |
+| 2. Exploratory analysis | Data source, preprocessing, evidence that order and timing matter |
+| 3. Modeling | Popularity, Markov transitions, tuned BPR, combined learning-to-rank model, ablation |
+| 4. Evaluation | Results table, validation vs test, breakdowns, bootstrap intervals, sensitivity check |
+| 5. Related work | Prior work on this dataset and task, comparison with published results |
+| 6. Conclusion | Findings, limitations, next steps |
 
-Section 0 defines the train / validation / test split and the evaluation functions every model uses. Please do not change it without telling the team.
+`drafts/aung.ipynb` is the original Section 4 draft that was merged into the main notebook.
 
-## Current results (test)
+## Results (test target)
 
 | Model | Pairwise accuracy | HR@10 | NDCG@10 |
 |---|---|---|---|
-| Popularity | 0.525 | 0.142 | 0.067 |
+| Popularity | 0.525 | 0.142 | 0.068 |
 | Markov transition | 0.577 | 0.274 | 0.197 |
 | BPR (tuned: 128 factors, reg 0.01) | 0.858 | 0.641 | 0.410 |
-| Combined (learning to rank) | 0.921 | 0.757 | 0.560 |
+| Combined (learning to rank) | 0.921 | 0.757 | 0.559 |
+
+With targets that never appear in the history removed, NDCG@10 is 0.426 for BPR and 0.542 for the combined model.
+BPR training is multi-threaded, so a rerun changes the third or fourth decimal place.
 
 ## Submission
 
